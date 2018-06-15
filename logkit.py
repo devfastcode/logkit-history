@@ -19,3 +19,10 @@ def validate(record):
     if normalized["level"] not in LEVELS:
         raise ValueError(f"unsupported level: {normalized['level']}")
     return normalized
+
+def at_least(records, minimum="INFO"):
+    """Select records at or above the requested severity."""
+    order = {level: index for index, level in enumerate(("DEBUG", "INFO", "WARN", "ERROR"))}
+    if minimum not in order:
+        raise ValueError(f"unsupported level: {minimum}")
+    return [record for record in records if order[validate(record)["level"]] >= order[minimum]]
