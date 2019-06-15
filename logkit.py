@@ -26,3 +26,7 @@ def at_least(records, minimum="INFO"):
     if minimum not in order:
         raise ValueError(f"unsupported level: {minimum}")
     return [record for record in records if order[validate(record)["level"]] >= order[minimum]]
+
+def chronological(records):
+    """Return a stable copy ordered by ISO 8601 timestamp."""
+    return sorted(records, key=lambda record: record["timestamp"])
