@@ -30,3 +30,10 @@ def at_least(records, minimum="INFO"):
 def chronological(records):
     """Return a stable copy ordered by ISO 8601 timestamp."""
     return sorted(records, key=lambda record: record["timestamp"])
+
+def count_by_level(records):
+    """Count records at each severity, including zero counts."""
+    counts = {level: 0 for level in ("DEBUG", "INFO", "WARN", "ERROR")}
+    for record in records:
+        counts[validate(record)["level"]] += 1
+    return counts
