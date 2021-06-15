@@ -37,3 +37,13 @@ def count_by_level(records):
     for record in records:
         counts[validate(record)["level"]] += 1
     return counts
+
+import json
+
+def load_json(path):
+    """Read and validate a JSON array of event objects."""
+    with open(path, encoding="utf-8") as source:
+        data = json.load(source)
+    if not isinstance(data, list):
+        raise ValueError("expected a JSON array")
+    return [validate(record) for record in data]
