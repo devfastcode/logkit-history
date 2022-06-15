@@ -47,3 +47,16 @@ def load_json(path):
     if not isinstance(data, list):
         raise ValueError("expected a JSON array")
     return [validate(record) for record in data]
+
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description="Summarize structured application logs")
+    parser.add_argument("path", help="JSON array of event records")
+    parser.add_argument("--min-level", choices=sorted(LEVELS), default="INFO")
+    args = parser.parse_args(argv)
+    counts = count_by_level(at_least(load_json(args.path), args.min_level))
+    for level, count in counts.items():
+        print(f"{level}: {count}")
+
+if __name__ == "__main__":
+    main()
